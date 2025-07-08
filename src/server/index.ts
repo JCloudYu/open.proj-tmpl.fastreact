@@ -36,5 +36,9 @@ import Env from '@/env.js';
 
 
 	RunCtrl.final(()=>fastify.close());
+	
+	// 處理終止信號
+	process.on('SIGINT', ()=>process.emit('terminate'));
+	process.on('SIGTERM', ()=>process.emit('terminate'));
 })()
 .catch(e=>process.emit('terminate', e));
