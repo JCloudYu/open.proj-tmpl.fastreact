@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import vue from '@vitejs/plugin-vue';
+import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 import dotenv from 'dotenv';
 import tailwindcss from '@tailwindcss/vite';
@@ -23,14 +23,14 @@ export default defineConfig(({ mode }) => {
 	
 	
 	// 從環境變數讀取配置，提供預設值
-	const vueBindHost = env.VUE_BIND_HOST || '::1';
-	const vueBindPort = parseInt(env.VUE_BIND_PORT || '5173', 10);
+	const reactBindHost = env.REACT_BIND_HOST || '::1';
+	const reactBindPort = parseInt(env.REACT_BIND_PORT || '5173', 10);
 	const apiBindHost = env.API_BIND_HOST || '::1';
 	const apiBindPort = parseInt(env.API_BIND_PORT || '3000', 10);
 
 	return {
 		plugins: [
-			vue(),
+			react(),
 			tailwindcss(),
 		],
 		root: 'src/client',
@@ -40,8 +40,8 @@ export default defineConfig(({ mode }) => {
 		},
 
 		server: {
-			host: vueBindHost,
-			port: vueBindPort,
+			host: reactBindHost,
+			port: reactBindPort,
 			// 啟用 IPv6 支援
 			strictPort: false,
 			proxy: {
@@ -57,10 +57,6 @@ export default defineConfig(({ mode }) => {
 				'#': resolve(__dirname, 'src/shared'),
 				'~': resolve(__dirname, 'node_modules')
 			}
-		},
-		define: {
-			__VUE_OPTIONS_API__: true,
-			__VUE_PROD_DEVTOOLS__: false
 		}
 	};
 }); 

@@ -1,91 +1,226 @@
 @use 'variables' as gvars;
 
-// 全域重置
+// 基礎重置和全局樣式
 * {
-	margin: 0;
-	padding: 0;
 	box-sizing: border-box;
 }
 
-// 根變數（用於 CSS 變數）
-:root {
-	--primary-color: #{gvars.$primary-color};
-	--primary-hover: #{gvars.$primary-hover};
-	--secondary-color: #{gvars.$secondary-color};
-	--text-primary: #{gvars.$text-primary};
-	--text-secondary: #{gvars.$text-secondary};
-	--border-color: #{gvars.$border-color};
-	--success-color: #{gvars.$success-color};
-	--warning-color: #{gvars.$warning-color};
-	--error-color: #{gvars.$error-color};
-	--background: #{gvars.$background};
-	--card-background: #{gvars.$card-background};
-	--shadow: #{gvars.$shadow};
-	--shadow-lg: #{gvars.$shadow-lg};
-	--accent-color: #{gvars.$accent-color};
-	--metal-color: #{gvars.$metal-color};
-}
-
-// 主體樣式
-body {
+html, body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
 	font-family: gvars.$font-family;
-	line-height: 1.6;
+	background-color: gvars.$background;
 	color: gvars.$text-primary;
-	background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
-	min-height: 100vh;
+	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	position: relative;
-	
-	// 添加科技感背景效果
-	&::before {
-		content: '';
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: 
-			radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
-			radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
-			radial-gradient(circle at 40% 40%, rgba(0, 255, 136, 0.02) 0%, transparent 50%);
-		pointer-events: none;
-		z-index: -1;
-	}
 }
 
-// 應用程式容器
-#app {
+// 應用容器
+.app {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
+	background: linear-gradient(135deg, gvars.$background 0%, #0f0f0f 100%);
 }
 
-// 標題樣式
-h1 {
+.app-container {
+	display: flex;
+	flex: 1;
+	height: calc(100vh - 70px); // 減去導航欄高度
+	position: relative;
+}
+
+.main-content {
+	flex: 1;
+	padding: gvars.$spacing-lg;
+	overflow-y: auto;
+	background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+	margin-left: 280px; // 為固定的 sidebar 留出空間
+}
+
+// 滾動條樣式
+::-webkit-scrollbar {
+	width: 4px;
+	height: 4px;
+}
+
+::-webkit-scrollbar-track {
+	background: gvars.$secondary-color;
+	border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: gvars.$primary-color;
+	border-radius: 2px;
+	
+	&:hover {
+		background: gvars.$primary-hover;
+	}
+}
+
+// 頁面通用樣式
+.page-header {
+	margin-bottom: gvars.$spacing-2xl;
+	padding-bottom: gvars.$spacing-lg;
+	border-bottom: 1px solid gvars.$border-color;
+}
+
+.page-title {
 	font-size: 2.5rem;
 	font-weight: 700;
-	color: gvars.$text-primary;
-	text-align: center;
-	margin-bottom: gvars.$spacing-md;
-	text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+	margin: 0 0 gvars.$spacing-sm 0;
 	background: linear-gradient(135deg, gvars.$primary-color, gvars.$accent-color);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-clip: text;
+	text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
 }
 
-h2 {
-	font-size: 2rem;
-	font-weight: 600;
+.page-subtitle {
+	font-size: 1.1rem;
+	color: gvars.$text-secondary;
+	margin: 0;
+	font-weight: 400;
+}
+
+// 按鈕基礎樣式
+.btn-primary, .btn-secondary {
+	padding: gvars.$spacing-sm gvars.$spacing-lg;
+	border: none;
+	border-radius: gvars.$border-radius-md;
+	font-size: 0.9rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all gvars.$transition-normal;
+	display: inline-flex;
+	align-items: center;
+	gap: gvars.$spacing-sm;
+	text-decoration: none;
+	
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: gvars.$shadow-hover;
+	}
+	
+	&:active {
+		transform: translateY(0);
+	}
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, gvars.$primary-color, gvars.$primary-hover);
 	color: gvars.$text-primary;
-	margin-bottom: gvars.$spacing-lg;
-	text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+	
+	&:hover {
+		background: linear-gradient(135deg, gvars.$primary-hover, gvars.$primary-color);
+	}
 }
 
-h3 {
+.btn-secondary {
+	background: gvars.$metal-color;
+	color: gvars.$text-primary;
+	border: 1px solid gvars.$border-color;
+	
+	&:hover {
+		background: gvars.$secondary-color;
+		border-color: gvars.$primary-color;
+	}
+}
+
+// 卡片基礎樣式
+.content-card {
+	background: gvars.$card-background;
+	border: 1px solid gvars.$border-color;
+	border-radius: gvars.$border-radius-lg;
+	padding: gvars.$spacing-lg;
+	margin-bottom: gvars.$spacing-lg;
+	box-shadow: gvars.$shadow;
+	transition: all gvars.$transition-normal;
+	
+	&:hover {
+		box-shadow: gvars.$shadow-lg;
+		border-color: rgba(0, 212, 255, 0.3);
+	}
+}
+
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: gvars.$spacing-lg;
+	padding-bottom: gvars.$spacing-md;
+	border-bottom: 1px solid gvars.$border-color;
+}
+
+.card-title {
 	font-size: 1.25rem;
 	font-weight: 600;
+	margin: 0;
 	color: gvars.$text-primary;
-	margin-bottom: gvars.$spacing-md;
+}
+
+.card-content {
+	color: gvars.$text-secondary;
+}
+
+// 網格系統
+.dashboard-grid {
+	display: grid;
+	gap: gvars.$spacing-lg;
+	grid-template-columns: 1fr;
+	
+	@media (min-width: gvars.$tablet-breakpoint) {
+		grid-template-columns: 1fr 1fr;
+	}
+	
+	@media (min-width: gvars.$desktop-breakpoint) {
+		grid-template-columns: 1fr 2fr 1fr;
+	}
+}
+
+// 動畫效果
+@keyframes pulse {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.7;
+	}
+}
+
+@keyframes glow {
+	0%, 100% {
+		box-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+	}
+	50% {
+		box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+	}
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+// 響應式設計
+@media (max-width: gvars.$mobile-breakpoint) {
+	.page-title {
+		font-size: 2rem;
+	}
+	
+	.main-content {
+		padding: gvars.$spacing-md;
+	}
+	
+	.content-card {
+		padding: gvars.$spacing-md;
+	}
 } 

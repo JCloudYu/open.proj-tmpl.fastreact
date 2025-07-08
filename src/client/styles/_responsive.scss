@@ -1,48 +1,591 @@
 @use 'variables' as gvars;
 
-// 響應式設計
-@media (max-width: gvars.$mobile-breakpoint) {
-	nav {
-		padding: gvars.$spacing-md;
+// 響應式設計系統
+// 使用變數中定義的斷點
 
-		a {
-			padding: gvars.$spacing-sm;
-			margin: 0 gvars.$spacing-xs;
+// 大螢幕桌面 (1200px+)
+@media (min-width: gvars.$desktop-breakpoint) {
+	.app-container {
+		max-width: 1400px;
+		margin: 0 auto;
+	}
+	
+	.main-content {
+		padding: gvars.$spacing-xl;
+		margin-left: 320px; // 為固定的 sidebar 留出空間
+	}
+	
+	.sidebar {
+		width: 320px;
+	}
+	
+	.dashboard-grid {
+		grid-template-columns: 1fr 2fr 1fr;
+		gap: gvars.$spacing-xl;
+	}
+	
+	.stats-section {
+		grid-template-columns: repeat(4, 1fr);
+	}
+	
+	.services-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	
+	.metrics-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+	
+	.action-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+// 平板設備 (768px - 1199px)
+@media (min-width: gvars.$mobile-breakpoint) and (max-width: calc(gvars.$tablet-breakpoint - 1px)) {
+	.app-container {
+		flex-direction: column;
+	}
+	
+	.sidebar {
+		position: relative;
+		width: 100%;
+		height: auto;
+		border-right: none;
+		border-bottom: 1px solid gvars.$border-color;
+		top: auto;
+		left: auto;
+	}
+	
+	.sidebar-content {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: gvars.$spacing-lg;
+		padding: gvars.$spacing-lg;
+	}
+	
+	.sidebar-section {
+		margin-bottom: 0;
+	}
+	
+	.main-content {
+		padding: gvars.$spacing-lg;
+		margin-left: 0; // 平板設備下不需要左邊距
+	}
+	
+	.dashboard-grid {
+		grid-template-columns: 1fr;
+		gap: gvars.$spacing-lg;
+	}
+	
+	.stats-section {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	
+	.services-grid {
+		grid-template-columns: 1fr;
+	}
+	
+	.metrics-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	
+	.action-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	
+	.nav-container {
+		padding: 0 gvars.$spacing-md;
+	}
+	
+	.nav-menu {
+		gap: gvars.$spacing-sm;
+	}
+	
+	.nav-link {
+		padding: gvars.$spacing-sm;
+		font-size: 0.85rem;
+	}
+}
+
+// 手機設備 (767px 以下)
+@media (max-width: calc(gvars.$mobile-breakpoint - 1px)) {
+	.app-container {
+		flex-direction: column;
+	}
+	
+	.navigation {
+		height: 60px;
+	}
+	
+	.nav-container {
+		padding: 0 gvars.$spacing-sm;
+	}
+	
+	.brand-text {
+		font-size: 1.25rem;
+	}
+	
+	.logo-icon {
+		width: 28px;
+		height: 28px;
+	}
+	
+	.nav-menu {
+		position: fixed;
+		top: 60px;
+		left: -100%;
+		width: 100%;
+		height: calc(100vh - 60px);
+		background: gvars.$card-background;
+		flex-direction: column;
+		padding: gvars.$spacing-lg;
+		transition: left gvars.$transition-normal;
+		z-index: 1000;
+		border-top: 1px solid gvars.$border-color;
+		
+		&.open {
+			left: 0;
+		}
+	}
+	
+	.nav-link {
+		padding: gvars.$spacing-md;
+		font-size: 1rem;
+		justify-content: flex-start;
+		border-radius: gvars.$border-radius-md;
+		margin-bottom: gvars.$spacing-sm;
+	}
+	
+	.nav-actions {
+		.status-indicator {
+			padding: gvars.$spacing-xs gvars.$spacing-sm;
+			
+			.status-text {
+				display: none;
+			}
+		}
+	}
+	
+	.sidebar {
+		position: relative;
+		width: 100%;
+		height: auto;
+		border-right: none;
+		border-bottom: 1px solid gvars.$border-color;
+		top: auto;
+		left: auto;
+	}
+	
+	.sidebar-content {
+		padding: gvars.$spacing-md;
+	}
+	
+	.sidebar-section {
+		margin-bottom: gvars.$spacing-lg;
+	}
+	
+	.quick-actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: gvars.$spacing-sm;
+	}
+	
+	.action-btn {
+		flex: 1;
+		min-width: 120px;
+		justify-content: center;
+	}
+	
+	.system-info {
+		.info-item {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: center;
+		}
+		
+		.info-value {
+			text-align: left;
+		}
+	}
+	
+	.main-content {
+		padding: gvars.$spacing-md;
+		margin-left: 0; // 手機設備下不需要左邊距
+	}
+	
+	.page-header {
+		margin-bottom: gvars.$spacing-lg;
+		padding-bottom: gvars.$spacing-md;
+	}
+	
+	.page-title {
+		font-size: 2rem;
+	}
+	
+	.page-subtitle {
+		font-size: 1rem;
+	}
+	
+	.dashboard-grid {
+		grid-template-columns: 1fr;
+		gap: gvars.$spacing-md;
+	}
+	
+	.stats-section {
+		grid-template-columns: 1fr;
+		gap: gvars.$spacing-md;
+	}
+	
+	.stat-card {
+		padding: gvars.$spacing-md;
+	}
+	
+	.stat-icon {
+		width: 40px;
+		height: 40px;
+	}
+	
+	.stat-value {
+		font-size: 1.25rem;
+	}
+	
+	.content-card {
+		padding: gvars.$spacing-md;
+		margin-bottom: gvars.$spacing-md;
+	}
+	
+	.card-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: gvars.$spacing-sm;
+	}
+	
+	.card-actions {
+		align-self: flex-end;
+	}
+	
+	.project-info {
+		.info-grid {
+			grid-template-columns: 1fr;
+			gap: gvars.$spacing-sm;
+		}
+	}
+	
+	.performance-chart {
+		.chart-container {
+			height: 100px;
+			gap: gvars.$spacing-sm;
+		}
+		
+		.chart-label {
+			font-size: 0.7rem;
+			bottom: -20px;
+		}
+	}
+	
+	.action-grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: gvars.$spacing-sm;
+	}
+	
+	.action-item {
+		padding: gvars.$spacing-md;
+	}
+	
+	.action-icon {
+		width: 24px;
+		height: 24px;
+	}
+	
+	.action-text {
+		font-size: 0.8rem;
+	}
+	
+	// 狀態頁面手機版
+	.status-page {
+		.page-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: gvars.$spacing-md;
+		}
+		
+		.header-actions {
+			width: 100%;
+			justify-content: space-between;
+		}
+		
+		.sse-status .sse-indicator {
+			font-size: 0.8rem;
+			padding: gvars.$spacing-xs gvars.$spacing-sm;
+		}
+		
+		.overall-status-card {
+			flex-direction: column;
+			text-align: center;
+			padding: gvars.$spacing-lg;
+		}
+		
+		.status-indicator {
+			width: 48px;
+			height: 48px;
+		}
+		
+		.status-title {
+			font-size: 1.25rem;
+		}
+		
+		.status-description {
 			font-size: 0.9rem;
 		}
 	}
-
-	h1 {
-		font-size: 2rem;
+	
+	.services-grid {
+		grid-template-columns: 1fr;
+		gap: gvars.$spacing-md;
 	}
-
-	main {
+	
+	.service-card {
 		padding: gvars.$spacing-md;
 	}
-
-	.card {
-		padding: gvars.$spacing-lg;
+	
+	.service-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: gvars.$spacing-sm;
 	}
+	
+	.service-details {
+		gap: gvars.$spacing-sm;
+	}
+	
+	.service-actions {
+		flex-direction: column;
+		gap: gvars.$spacing-sm;
+	}
+	
+	.metrics-grid {
+		grid-template-columns: 1fr;
+		gap: gvars.$spacing-md;
+	}
+	
+	.metric-card {
+		padding: gvars.$spacing-md;
+	}
+	
+	.metric-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: gvars.$spacing-xs;
+	}
+	
+	.metric-value {
+		align-self: flex-end;
+	}
+}
 
-	button {
-		padding: gvars.$spacing-sm gvars.$spacing-md;
+// 超小螢幕設備 (480px 以下)
+@media (max-width: 480px) {
+	.nav-container {
+		padding: 0 gvars.$spacing-xs;
+	}
+	
+	.brand-text {
+		font-size: 1.1rem;
+	}
+	
+	.logo-icon {
+		width: 24px;
+		height: 24px;
+	}
+	
+	.main-content {
+		padding: gvars.$spacing-sm;
+	}
+	
+	.page-title {
+		font-size: 1.75rem;
+	}
+	
+	.page-subtitle {
 		font-size: 0.9rem;
 	}
+	
+	.stats-section {
+		gap: gvars.$spacing-sm;
+	}
+	
+	.stat-card {
+		padding: gvars.$spacing-sm;
+		flex-direction: column;
+		text-align: center;
+		gap: gvars.$spacing-sm;
+	}
+	
+	.stat-icon {
+		width: 36px;
+		height: 36px;
+	}
+	
+	.content-card {
+		padding: gvars.$spacing-sm;
+	}
+	
+	.action-grid {
+		grid-template-columns: 1fr;
+	}
+	
+	.action-item {
+		padding: gvars.$spacing-sm;
+	}
+	
+	.services-grid {
+		gap: gvars.$spacing-sm;
+	}
+	
+	.service-card {
+		padding: gvars.$spacing-sm;
+	}
+	
+	.status-page {
+		.page-header {
+			gap: gvars.$spacing-sm;
+		}
+		
+		.header-actions {
+			flex-direction: column;
+			gap: gvars.$spacing-sm;
+			width: 100%;
+		}
+		
+		.sse-status .sse-indicator {
+			font-size: 0.75rem;
+			padding: gvars.$spacing-xs;
+		}
+	}
+	
+	.metrics-grid {
+		gap: gvars.$spacing-sm;
+	}
+	
+	.metric-card {
+		padding: gvars.$spacing-sm;
+	}
 }
 
-@media (max-width: gvars.$tablet-breakpoint) {
-	main {
-		max-width: 100%;
-		padding: gvars.$spacing-lg;
+// 橫向手機模式
+@media (max-height: 500px) and (orientation: landscape) {
+	.navigation {
+		height: 50px;
 	}
-
-	.card {
-		margin: gvars.$spacing-sm 0;
+	
+	.nav-menu {
+		top: 50px;
+		height: calc(100vh - 50px);
+	}
+	
+	.app-container {
+		height: calc(100vh - 50px);
+	}
+	
+	.sidebar {
+		height: auto;
+		max-height: 200px;
+		overflow-y: auto;
+	}
+	
+	.main-content {
+		padding: gvars.$spacing-sm;
+	}
+	
+	.page-header {
+		margin-bottom: gvars.$spacing-md;
+		padding-bottom: gvars.$spacing-sm;
+	}
+	
+	.page-title {
+		font-size: 1.5rem;
+	}
+	
+	.stats-section {
+		grid-template-columns: repeat(4, 1fr);
+		gap: gvars.$spacing-sm;
+	}
+	
+	.stat-card {
+		padding: gvars.$spacing-sm;
+	}
+	
+	.stat-icon {
+		width: 32px;
+		height: 32px;
+	}
+	
+	.stat-value {
+		font-size: 1rem;
+	}
+	
+	.stat-label {
+		font-size: 0.75rem;
 	}
 }
 
-@media (min-width: gvars.$desktop-breakpoint) {
-	main {
-		max-width: gvars.$desktop-breakpoint;
+// 高解析度螢幕 (2x)
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+	.navigation {
+		border-bottom-width: 0.5px;
+	}
+	
+	.sidebar {
+		border-right-width: 0.5px;
+	}
+	
+	.content-card {
+		border-width: 0.5px;
+	}
+	
+	.stat-card {
+		border-width: 0.5px;
+	}
+	
+	.service-card {
+		border-width: 0.5px;
+	}
+	
+	.metric-card {
+		border-width: 0.5px;
+	}
+}
+
+// 深色模式偏好 (系統層級)
+@media (prefers-color-scheme: dark) {
+	// 確保我們的深色主題與系統深色模式一致
+	.app {
+		background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+	}
+	
+	.main-content {
+		background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+	}
+}
+
+// 減少動畫偏好
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+	
+	.logo-icon {
+		animation: none;
+	}
+	
+	.status-dot.online {
+		animation: none;
+	}
+	
+	.progress-fill::after {
+		animation: none;
 	}
 } 

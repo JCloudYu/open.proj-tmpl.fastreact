@@ -27,6 +27,7 @@ import Env from '@/env.js';
 
 	// 註冊 API 路由
 	await fastify.register((await import('./routes/status')).default, {prefix:'/api'});
+	await fastify.register((await import('./routes/system')).default, {prefix:'/api'});
 
 	// 啟動伺服器
 	const result = await fastify.listen(ServerConf);
